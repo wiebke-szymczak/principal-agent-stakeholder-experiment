@@ -1,0 +1,24 @@
+{% extends "global/Page.html" %}
+{% load staticfiles otree %}
+
+{% block title %}
+    Stage 2 : Decisions
+{% endblock %}
+
+{% block content %}
+
+    <p>
+        <strong>Player B</strong> is currently making his/her decisions. Which values would you have chosen yourself?
+    </p>
+
+    {% formfield group.principal_work_effort label='Effort investment' %}
+
+    {% formfield group.principal_transfer label='Transfer amount' %}
+
+
+    {% next_button %}
+
+    {% include instruction_template %}
+
+{% endblock %}
+

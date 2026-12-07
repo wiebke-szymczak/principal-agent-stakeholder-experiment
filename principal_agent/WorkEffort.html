@@ -1,0 +1,19 @@
+{% extends "global/Page.html" %}
+{% load staticfiles otree %}
+
+{% block title %}
+    Effort level
+{% endblock %}
+
+{% block content %}
+
+    <p>
+        You accepted the contract. Please choose your effort level.
+    </p>
+
+    {% formfield player.agent_work_effort label='Effort level' %}
+    {% next_button %}
+
+    {% include C.INSTRUCTIONS_TEMPLATE %}
+
+{% endblock %}

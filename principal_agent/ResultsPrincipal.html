@@ -1,0 +1,38 @@
+{% extends "global/Page.html" %}
+{% load staticfiles otree %}
+
+
+{% block title %}
+    Preliminary results (Round {{ player.round_number }})
+{% endblock %}
+
+{% block content %}
+
+    <table class="table table-condensed" style="width:auto">
+            <tr>
+                <th>Lump-sum payment</th>
+                <th>Bonus (preliminary)</th>
+                <th>Effort investment</th>
+                <th>Transfer amount</th>
+                <th>Profit target</th>
+                <th>Actual profit</th>
+            </tr>
+        <tr>
+            <td>{{ group.agent_fixed_pay }}</td>
+            <td>{{ group.agent_bonus_var_exp }}</td>
+            <td>{{ group.agent_work_effort }}</td>
+            <td>{{ group.agent_transfer }}</td>
+            <td>{{ group.total_return }}</td>
+            <td>{{ group.principal_return_target }}</td>
+        </tr>
+    </table>
+
+    <p>The bonus stated above is still preliminary. </p>
+
+    {% formfield group.agent_bonus_var label='Please finalize the amount of your voluntary bonus.' %}
+
+    <p>{% next_button %}</p>
+
+    {% include instruction_template %}
+
+{% endblock %}

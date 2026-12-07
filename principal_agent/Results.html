@@ -1,0 +1,90 @@
+{% extends "global/Page.html" %}
+{% load staticfiles otree %}
+
+
+{% block title %}
+    Results (Round {{ player.round_number }})
+{% endblock %}
+
+{% block content %}
+
+
+    {% if group.contract_accepted %}
+            {% if treatment == 'incentive' %}
+         <table class="table table-condensed" style="width:auto">
+            <tr>
+                <th>Lump-sum payment</th>
+                <th>Bonus</th>
+                <th>Effort investment</th>
+                <th>Transfer amount</th>
+                <th>Profit target</th>
+                <th>Actual profit</th>
+            </tr>
+            <tr>
+                <td>{{ group.agent_fixed_pay }}</td>
+                <td>{{ group.bonus_paid }}</td>
+                <td>{{ group.agent_work_effort }}</td>
+                <td>{{ group.agent_transfer }}</td>
+                <td>{{ group.principal_return_target }}</td>
+                <td>{{ group.total_return }}</td>
+            </tr>
+        </table>
+    {% endif %}
+
+    {% if treatment == 'bonus' %}
+   <table class="table table-condensed" style="width:auto">
+            <tr>
+                <th>Lump-sum payment</th>
+                <th>Bonus (actual)</th>
+                <th>Effort investment</th>
+                <th>Transfer amount</th>
+                <th>Profit target</th>
+                <th>Actual profit</th>
+            </tr>
+            <tr>
+                <td>{{ group.agent_fixed_pay }}</td>
+                <td>{{ group.agent_bonus_var }}</td>
+                <td>{{ group.agent_work_effort }}</td>
+                <td>{{ group.agent_transfer }}</td>
+                <td>{{ group.principal_return_target }}</td>
+                <td>{{ group.total_return }}</td>
+            </tr>
+        </table>
+    {% endif %}
+
+    {% if treatment == 'flat_wage' %}
+       <table class="table table-condensed" style="width:auto">
+            <tr>
+                <th>Lump-sum payment</th>
+                <th>Effort investment</th>
+                <th>Transfer amount</th>
+                <th>Profit target</th>
+                <th>Actual profit</th>
+            </tr>
+            <tr>
+                <td>{{ group.agent_fixed_pay }}</td>
+                <td>{{ group.agent_work_effort }}</td>
+                <td>{{ group.agent_transfer }}</td>
+                <td>{{ group.principal_return_target }}</td>
+                <td>{{ group.total_return }}</td>
+            </tr>
+        </table>
+    {% endif %}
+
+
+
+        <p> In this round, you will receive <strong>{{ received }}</strong>  in addition to your endowment of <strong>{{ C.BASE_PAY }}</strong>, i.e.
+            <strong> {{ player.result }} in total.</strong>.</p>
+    {% else %}
+        <p>
+            No contract was formed in this round.
+            You will receive only your initial endowment of
+            <strong>{{ C.BASE_PAY }}</strong>.
+        </p>
+    {% endif %}
+
+    <p>{% next_button %}</p>
+
+    {% include instruction_template %}
+
+{% endblock %}

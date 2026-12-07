@@ -1,0 +1,15 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}Instructions: Main experiment{% endblock %}
+
+{% block content %}
+
+    <p><strong>You now have about 5-10 minutes to read the instructions at your own pace. After that, the instructions will be read aloud. If you have any questions, please let us know by a show of hands from the booth.
+    We will then come to you.</strong></p>
+
+    {% include instruction_template %}
+
+    <p><strong>We will start together with the main experiment. On the next page we will ask you some comprehension questions about the experiment.</strong></p>
+
+{% endblock %}

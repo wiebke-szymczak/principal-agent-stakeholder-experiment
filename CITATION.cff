@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Principal-agent stakeholder experiment (oTree)"
+type: software
+authors:
+  - family-names: Szymczak
+    given-names: Wiebke
+    affiliation: "Halle Institute for Economic Research (IWH) – Member of the Leibniz Association"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/wiebke-szymczak/principal-agent-stakeholder-experiment"
+keywords:
+  - oTree
+  - experimental economics
+  - principal-agent
+  - stakeholder

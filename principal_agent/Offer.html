@@ -1,0 +1,41 @@
+{% extends "global/Page.html" %}
+{% load staticfiles otree %}
+
+{% block title %}
+    Define the terms of your contract offer
+{% endblock %}
+
+{% block content %}
+
+    <p>
+        You are <strong>Player A</strong>. You have been assigned to a new partner. Please define a profit target and compensation offer for Player B:
+    </p>
+
+    <p>
+        <br/><strong>Profit target for this round </strong>
+    </p>
+    {% formfield group.principal_return_target label='' %}
+
+    <p>
+        <br/><strong>Compensation terms for Player B</strong>
+    </p>
+    {% if treatment == 'incentive' %}
+    {% formfield group.agent_fixed_pay label='Lump-sum payment' %}
+    {% formfield group.agent_bonus_fix label='Contractual bonus for achieving the profit target' %}
+    {% endif %}
+
+    {% if treatment == 'bonus' %}
+    {% formfield group.agent_fixed_pay label='Lump-sum payment' %}
+    {% formfield group.agent_bonus_var_exp label='Voluntary bonus (preliminary)' %}
+    {% endif %}
+
+    {% if treatment == 'flat_wage' %}
+    {% formfield group.agent_fixed_pay label='Lump-sum payment' %}
+    {% endif %}
+
+    {% next_button %}
+
+    {% include instruction_template %}
+
+{% endblock %}
+

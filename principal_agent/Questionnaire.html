@@ -1,0 +1,24 @@
+{% extends "global/Page.html" %}
+{% load staticfiles otree %}
+
+{% block title %}
+    Check your understanding
+{% endblock %}
+
+{% block content %}
+
+    <p>
+        Please answer the following questions.
+    </p>
+
+
+    {% for field in form %}
+        {% formfield field %}
+    {% endfor %}
+
+
+    {% include instruction_template %}
+
+    {% next_button %}
+
+{% endblock %}

@@ -1,0 +1,84 @@
+{% load otree staticfiles %}
+
+<div class="card bg-light instructions">
+    <div class="card-body">
+
+
+        <h5>Overview</h5>
+        <p>
+
+           This experiment simulates decisions of shareholders and managers: Shareholders ("Player A") set profit targets and define the compensation terms of their managers. Managers ("Player B") determine the amount of profit as well as a transfer amount to or from a third party ("Player C", for more information see "Payout"). </p>
+
+        <h5>Procedure</h5>
+        <p>At the beginning of the experiment, each participant is randomly assigned either the role of "Player A" or of "Player B". You keep this role during the entire experiment. In each round, you play with a different participant who takes on the other role. Both you and your partners remain anonymous. The pairings are reshuffled in each round, so that you play with the same person only once. The results of each round will only be communicated to you and your partner in that round.
+
+<br/><br/>
+
+            The experiment comprises a total of {{ C.NUM_ROUNDS }} rounds. 
+             In each round, Player A, Player B, and Player C each receive an <strong>initial endowment of 40 talers</strong>. In the course of each round, you have the opportunity to receive additional talers. The rounds each follow the following scheme:</p>
+
+        <h5>Stage I</h5>
+        <p> At the beginning of each round, Player A defines a <strong>profit target</strong> and makes an offer of compensation terms to Player B, which can include the following payments: 
+        <ul>
+            <li><strong>Lump-sum payment</strong>, which is automatically paid to Player B regardless of his/her decisions
+            </li>
+            <li><strong>Contractual bonus</strong>, which will be paid automatically to Player B if s/he implements at least the profit target.
+            </li>
+        </ul>
+
+        <p>The sum of all payments must not exceed the defined profit target. The terms will only come into effect if the offer is accepted by Player B. If the offer is rejected, the round ends and Players A, B and C each receive their initial endowment. If Player B accepts the offer, the players proceed to Stage II.</p>
+
+        <h5>Stage II</h5>
+        <p>If the offer is accepted, Player B decides how much <strong>effort/strong> s/he wants to invest. Player B has a total of 10 units of effort available per round. Each unit of effort invested increases the profit by 10 talers and incurs costs for Player B. The respective total costs can be seen in the following table:</p>
+
+        <table class=table>
+            <tr>
+                <th>Effort investment</th>
+                <td>1</td>
+                <td>2</td>
+                <td>3</td>
+                <td>4</td>
+                <td>5</td>
+                <td>6</td>
+                <td>7</td>
+                <td>8</td>
+                <td>9</td>
+                <td>10</td>
+            </tr>
+            <tr>
+                <th>Costs for Player B</th>
+                <td>0</td>
+                <td>1</td>
+                <td>2</td>
+                <td>4</td>
+                <td>6</td>
+                <td>8</td>
+                <td>10</td>
+                <td>13</td>
+                <td>16</td>
+                <td>20</td>
+            </tr>
+        </table>
+        <p>
+            Player B can also determine a <strong>transfer amount</strong> that affects the results of Player A and Player C. This amount can range from -10 x invested effort (i.e., the entire profit is transferred to Player C) to 40 talers (i.e., Player C’s entire endowment is used to increase profits). The sign indicates how the transfer amount affects profits: Positive amounts are added to the final profit and subtracted from Player C, negative amounts are subtracted from the final profit and credited to Player C.
+            <br/><br/>
+            The effort investment and the transfer amount determine the final profit of the round: </p>
+        <p style="text-align:center;font-weight:bold;font-variant:small-caps;">Profit = 10 x effort +
+            transfer</p>
+        <h5>Results of the round </h5>
+        <p> As soon as player B has made his/her decisions regarding the invested effort as well as the transfer amount, player A will be informed about the achieved profit as well as player B's decisions.</p>
+        <p>Player A receives as payout the winnings minus player B's compensation.</p>
+        <p style="text-align:center;font-weight:bold;font-variant:small-caps;">Payoff (Player A) = 40 + Profit -
+            Compensation (Player B)</p>
+        <p>Player B receives as payout the agreed remuneration less the effort costs.</p>
+        <p style="text-align:center;font-weight:bold;font-variant:small-caps;">Payoff (Player B) = 40 + compensation
+            (Player B) - effort costs</p>
+        <p>Player C receives the initial endowment minus the transfer amount. Note that subtracting negative amounts is equivalent to adding a positive amount.</p>
+        <p style="text-align:center;font-weight:bold;font-variant:small-caps;">Payoff (Player C) = 40 - transfer</p>
+
+        <h5>Final payment</h5>
+        <p>The calculation of the final payments is based on five randomly selected rounds. At the end of the experiment, all results are converted into RMB at a fixed exchange rate (60 taler = 10 RMB). If this calculation results in a negative result overall, the payout from the main experiment is 0 USD.</p>
+        <p>Player A and Player B are each paid the sum of their results from the five randomly chosen rounds via their university PayPal accounts.  </p>
+        <p>The payment to Player C is calculated based on the same five rounds. The amount for Player C will be donated to one of three charities, which will be determined by vote among all participants in the session. You can choose between The Nature Conservancy, Feeding America, and Schools on Wheels. The charity with the most votes receives the payment. A confirmation of the session’s donation will be e-mailed to your university e-mail address.</p>
+    </div>
+</div>
