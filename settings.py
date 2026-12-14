@@ -24,14 +24,16 @@ SESSION_CONFIGS = [
     ),
 ]
 
-SESSION_CONFIG_DEFAULTS = dict(real_world_currency_per_point=1.00, participation_fee=0.00, doc="")
+# 40 talers = 1 USD
+SESSION_CONFIG_DEFAULTS = dict(real_world_currency_per_point=0.025, participation_fee=0.00, doc="")
 
 PARTICIPANT_FIELDS = []
 SESSION_FIELDS = []
 
 LANGUAGE_CODE = "en"
 REAL_WORLD_CURRENCY_CODE = "USD"
-USE_POINTS = False
+USE_POINTS = True
+POINTS_CUSTOM_NAME = "talers"
 
 ADMIN_USERNAME = "admin"
 # Set OTREE_ADMIN_PASSWORD and OTREE_SECRET_KEY as environment variables.

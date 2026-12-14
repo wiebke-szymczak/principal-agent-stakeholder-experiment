@@ -17,8 +17,8 @@ class C(BaseConstants):
     NAME_IN_URL = 'principal_agent'
     PLAYERS_PER_GROUP = 2
     NUM_ROUNDS = 12
-    CONVERSION_RATE = 40
-    PAYING_ROUNDS = (2, 4, 9, 11, 13)
+    CONVERSION_RATE = 40  # talers per USD (must match real_world_currency_per_point in settings.py)
+    NUM_PAYING_ROUNDS = 5  # drawn at random once per session, the same for all participants
     BASE_PAY = cu(40)
     CHARITY_ENDOWMENT = cu(40)
     MIN_FIXED_PAYMENT = cu(0)
@@ -94,8 +94,8 @@ class Group(BaseGroup):
         doc="""Whether agent accepts proposal""",
         widget=widgets.RadioSelect,
         choices=[
-            [True, 'Annehmen'],
-            [False, 'Ablehnen'],
+            [True, 'Accept'],
+            [False, 'Reject'],
         ],
     )
 
@@ -106,57 +106,57 @@ class Player(BasePlayer):
     own_spillover = models.CurrencyField(initial=0)
     incentive_q_1 = models.IntegerField(
         choices=[
-            [0, 'Die Pauschalzahlung zahlen Sie nur, wenn Spieler B das Angebot annimmt.'],
-            [0, 'Die Bonuszahlung ist abhängig von den Entscheidungen von Spieler B.'],
-            [1, 'Die Höhe der Pauschalzahlung hängt von den Entscheidungen von Spieler B ab.'],
-            [0, "Unter bestimmten Umständen ist es möglich, dass die Vergütung den Gewinn übersteigt."]
+            [0, 'You only pay the lump-sum payment if Player B accepts the offer.'],
+            [0, 'The bonus payment depends on the decisions of Player B.'],
+            [1, 'The amount of the lump-sum payment depends on the decisions of Player B.'],
+            [0, "Under certain circumstances, the compensation may exceed the profit."]
         ],
-        verbose_name='Angenommen Sie sind Spieler A und werden aufgefordert, ein Vergütungsangebot zu erstellen. Welche der Aussagen ist falsch?',
+        verbose_name='Suppose you are Player A and are asked to make a compensation offer. Which of the following statements is false?',
         widget=widgets.RadioSelect
     )
     incentive_q_2 = models.IntegerField(
         choices=[
             [
                 0,
-                'Wenn Sie das Angebot annehmen, erhalten Sie in jedem Fall die Pauschalzahlung sowie Ihre Anfangsausstattung.',
+                'If you accept the offer, you receive the lump-sum payment and your initial endowment in any case.',
             ],
-            [0, 'Wenn Sie nichts tun, lehnen Sie das Angebot automatisch ab.'],
-            [0, 'Wenn Sie das Angebot ablehnen, erhalten Sie lediglich Ihre Anfangsausstattung.'],
+            [0, 'If you do nothing, you automatically reject the offer.'],
+            [0, 'If you reject the offer, you only receive your initial endowment.'],
             [
                 1,
-                'Sie erhalten die vertragliche Bonuszahlung in jedem Fall, unabhängig von Ihren Entscheidungen.',
+                'You receive the contractual bonus in any case, regardless of your decisions.',
             ],
         ],
-        verbose_name='Angenommen Sie sind Spieler B und werden gefragt, ob Sie das Vergütungsangebot von Spieler A annehmen wollen. Welche der Aussagen ist falsch?',
+        verbose_name='Suppose you are Player B and are asked whether you want to accept the compensation offer from Player A. Which of the following statements is false?',
         widget=widgets.RadioSelect,
     )
     incentive_q_3 = models.IntegerField(
         choices=[
-            [0, 'Sie können zwischen 1 und 10 Einheiten Aufwand investieren.'],
-            [0, 'Jede eingesetzte Einheit erhöht den Gewinn der Runde um 10 Taler.'],
-            [0, 'Die Aufwandseinheiten werden teurer je mehr Sie davon investieren.'],
+            [0, 'You can invest between 1 and 10 units of effort.'],
+            [0, 'Each unit of effort invested increases the profit of the round by 10 talers.'],
+            [0, 'Units of effort become more expensive the more of them you invest.'],
             [
                 1,
-                'Sie sind verpflichtet mindestens so viele Einheiten einsetzen, wie nötig sind, um das Gewinnziel zu erreichen.',
+                'You are obliged to invest at least as many units as are needed to reach the profit target.',
             ],
         ],
-        verbose_name='Angenommen Sie sind Spieler B und werden gefragt, wie viel Aufwand Sie investieren möchten. Welche der Aussagen ist falsch?',
+        verbose_name='Suppose you are Player B and are asked how much effort you want to invest. Which of the following statements is false?',
         widget=widgets.RadioSelect,
     )
     incentive_q_4 = models.IntegerField(
         choices=[
             [
                 0,
-                'Der Gewinn wird je nach vereinbarter Vergütung zwischen Spieler A und Spieler B verteilt.',
+                'The profit is divided between Player A and Player B according to the agreed compensation.',
             ],
-            [0, 'Spieler B kann das Ergebnis von Spieler C sowohl erhöhen als auch reduzieren.'],
+            [0, 'Player B can both increase and reduce the payoff of Player C.'],
             [
                 0,
-                'Ein positiver Transferbetrag erhöht den Gewinn und reduziert die Auszahlung von Spieler C.',
+                'A positive transfer amount increases the profit and reduces the payoff of Player C.',
             ],
-            [1, 'Die Zahlung an Spieler C ist fiktiv und kann nicht nachgeprüft werden.'],
+            [1, 'The payment to Player C is fictitious and cannot be verified.'],
         ],
-        verbose_name='Welche der folgenden Aussagen ist falsch?',
+        verbose_name='Which of the following statements is false?',
         widget=widgets.RadioSelect,
     )
 
@@ -164,131 +164,131 @@ class Player(BasePlayer):
         choices=[
             [
                 1,
-                'Die Pauschalzahlung zahlen Sie in jedem Fall, auch wenn Spieler B das Angebot nicht annimmt.',
+                'You pay the lump-sum payment in any case, even if Player B does not accept the offer.',
             ],
             [
                 0,
-                'Die freiwillige Bonuszahlung können Sie noch einmal anpassen, nachdem das Rundenergebnis bekannt ist.',
+                'You can adjust the voluntary bonus once the result of the round is known.',
             ],
             [
                 0,
-                'Unter bestimmten Umständen ist es möglich, dass die Vergütung den Gewinn übersteigt.',
+                'Under certain circumstances, the compensation may exceed the profit.',
             ],
             [
                 0,
-                'Die freiwillige Bonuszahlung wird auf jeden Fall gezahlt, wenn das Gewinnziel erreicht wird.',
+                'The voluntary bonus is paid in any case if the profit target is reached.',
             ],
         ],
-        verbose_name='Angenommen Sie sind Spieler A und werden aufgefordert, ein Vergütungsangebot zu erstellen. Welche der Aussagen ist falsch?',
+        verbose_name='Suppose you are Player A and are asked to make a compensation offer. Which of the following statements is false?',
         widget=widgets.RadioSelect,
     )
     bonus_q_2 = models.IntegerField(
         choices=[
             [
                 0,
-                'Wenn Sie das Angebot annehmen, erhalten Sie in jedem Fall die Pauschalzahlung sowie Ihre Anfangsausstattung.',
+                'If you accept the offer, you receive the lump-sum payment and your initial endowment in any case.',
             ],
-            [0, 'Wenn Sie nichts tun, lehnen Sie das Angebot automatisch ab.'],
-            [0, 'Wenn Sie das Angebot ablehnen, erhalten Sie lediglich Ihre Anfangsausstattung.'],
+            [0, 'If you do nothing, you automatically reject the offer.'],
+            [0, 'If you reject the offer, you only receive your initial endowment.'],
             [
                 1,
-                'Sie erhalten die im Angebot angekündigte Bonuszahlung in jedem Fall, unabhängig von Ihren Entscheidungen.',
+                'You receive the bonus announced in the offer in any case, regardless of your decisions.',
             ],
         ],
-        verbose_name='Angenommen Sie sind Spieler B und werden gefragt, ob Sie das Vergütungsangebot von Spieler A annehmen wollen. Welche der Aussagen ist falsch?',
+        verbose_name='Suppose you are Player B and are asked whether you want to accept the compensation offer from Player A. Which of the following statements is false?',
         widget=widgets.RadioSelect,
     )
     bonus_q_3 = models.IntegerField(
         choices=[
             [
                 0,
-                'Sie können frei wählen, wie viele der verfügbaren Aufwandseinheiten Sie investieren.',
+                'You can freely choose how many of the available units of effort you invest.',
             ],
-            [0, 'Jede eingesetzte Einheit erhöht den Gewinn der Runde um 10 Taler.'],
-            [0, 'Die Aufwandseinheiten werden teurer je mehr Sie davon investieren.'],
+            [0, 'Each unit of effort invested increases the profit of the round by 10 talers.'],
+            [0, 'Units of effort become more expensive the more of them you invest.'],
             [
                 1,
-                'Sie sind verpflichtet mindestens so viele Einheiten einsetzen, wie nötig sind, um das Gewinnziel zu erreichen.',
+                'You are obliged to invest at least as many units as are needed to reach the profit target.',
             ],
         ],
-        verbose_name='Angenommen Sie sind Spieler B und werden gefragt, wie viel Aufwand Sie investieren möchten. Welche der Aussagen ist falsch?',
+        verbose_name='Suppose you are Player B and are asked how much effort you want to invest. Which of the following statements is false?',
         widget=widgets.RadioSelect,
     )
     bonus_q_4 = models.IntegerField(
         choices=[
             [
                 0,
-                'Der Gewinn wird je nach vereinbarter Vergütung zwischen Spieler A und Spieler B verteilt.',
+                'The profit is divided between Player A and Player B according to the agreed compensation.',
             ],
-            [0, 'Spieler B kann das Ergebnis von Spieler C sowohl erhöhen als auch reduzieren.'],
+            [0, 'Player B can both increase and reduce the payoff of Player C.'],
             [
                 0,
-                'Ein positiver Transferbetrag erhöht den Gewinn und reduziert die Auszahlung von Spieler C.',
+                'A positive transfer amount increases the profit and reduces the payoff of Player C.',
             ],
-            [1, 'Die Zahlung an Spieler C ist fiktiv und kann nicht nachgeprüft werden.'],
+            [1, 'The payment to Player C is fictitious and cannot be verified.'],
         ],
-        verbose_name='Welche der folgenden Aussagen ist falsch?',
+        verbose_name='Which of the following statements is false?',
         widget=widgets.RadioSelect,
     )
     flat_wage_q_1 = models.IntegerField(
         choices=[
-            [0, 'Die Pauschalzahlung zahlen Sie nur, wenn Spieler B das Angebot annimmt.'],
-            [0, 'Die Pauschalzahlung kann höchstens dem Gewinnziel entsprechen.'],
+            [0, 'You only pay the lump-sum payment if Player B accepts the offer.'],
+            [0, 'The lump-sum payment can at most equal the profit target.'],
             [
                 1,
-                'Die Höhe der Pauschalzahlung hängt von den Entscheidungen zu Aufwand und Transfer von Spieler B ab.',
+                'The amount of the lump-sum payment depends on the effort and transfer decisions of Player B.',
             ],
             [
                 0,
-                'Unter bestimmten Umständen ist es möglich, dass die Vergütung den Gewinn übersteigt.',
+                'Under certain circumstances, the compensation may exceed the profit.',
             ],
         ],
-        verbose_name='Angenommen Sie sind Spieler A und werden aufgefordert, ein Vergütungsangebot zu erstellen. Welche der Aussagen ist falsch?',
+        verbose_name='Suppose you are Player A and are asked to make a compensation offer. Which of the following statements is false?',
         widget=widgets.RadioSelect,
     )
     flat_wage_q_2 = models.IntegerField(
         choices=[
             [
                 0,
-                'Wenn Sie das Angebot annehmen, erhalten Sie in jedem Fall die Pauschalzahlung sowie Ihre Anfangsausstattung.',
+                'If you accept the offer, you receive the lump-sum payment and your initial endowment in any case.',
             ],
-            [0, 'Wenn Sie nichts tun, lehnen Sie das Angebot automatisch ab.'],
-            [0, 'Wenn Sie das Angebot ablehnen, erhalten Sie lediglich Ihre Anfangsausstattung.'],
-            [1, 'Das Gewinnziel ist verpflichtend.'],
+            [0, 'If you do nothing, you automatically reject the offer.'],
+            [0, 'If you reject the offer, you only receive your initial endowment.'],
+            [1, 'The profit target is binding.'],
         ],
-        verbose_name='Angenommen Sie sind Spieler B und werden gefragt, ob Sie das Vergütungsangebot von Spieler A annehmen wollen. Welche der Aussagen ist falsch?',
+        verbose_name='Suppose you are Player B and are asked whether you want to accept the compensation offer from Player A. Which of the following statements is false?',
         widget=widgets.RadioSelect,
     )
     flat_wage_q_3 = models.IntegerField(
         choices=[
-            [0, 'Sie können zwischen 1 und 10 Einheiten Aufwand investieren.'],
-            [0, 'Jede eingesetzte Einheit erhöht den Gewinn der Runde um 10 Taler.'],
-            [1, 'Die Aufwandseinheiten werden günstiger je mehr Sie davon investieren.'],
+            [0, 'You can invest between 1 and 10 units of effort.'],
+            [0, 'Each unit of effort invested increases the profit of the round by 10 talers.'],
+            [1, 'Units of effort become cheaper the more of them you invest.'],
             [
                 0,
-                'Ein positiver Transferbetrag erhöht den Gewinn und reduziert die Auszahlung von Spieler C.',
+                'A positive transfer amount increases the profit and reduces the payoff of Player C.',
             ],
         ],
-        verbose_name='Angenommen Sie sind Spieler B und werden nach Ihren Entscheidungen zu Aufwand und Transferbetrag gefragt. Welche der Aussagen ist falsch?',
+        verbose_name='Suppose you are Player B and are asked for your decisions on effort and transfer amount. Which of the following statements is false?',
         widget=widgets.RadioSelect,
     )
     flat_wage_q_4 = models.IntegerField(
         choices=[
             [
                 0,
-                'Der Gewinn wird je nach vereinbarter Vergütung zwischen Spieler A und Spieler B verteilt.',
+                'The profit is divided between Player A and Player B according to the agreed compensation.',
             ],
-            [0, 'Spieler B kann das Ergebnis von Spieler C sowohl erhöhen als auch reduzieren.'],
+            [0, 'Player B can both increase and reduce the payoff of Player C.'],
             [
                 1,
-                'Die Teilnehmer der Session können nicht entscheiden, an wen die Zahlungen für Spieler C gehen werden.',
+                'The participants in the session cannot decide who will receive the payments for Player C.',
             ],
             [
                 0,
-                'Die Auszahlung aus dem Hauptexperiment basiert auf fünf zufällig ausgewählten Runden.',
+                'The payout from the main experiment is based on five randomly selected rounds.',
             ],
         ],
-        verbose_name='Welche der folgenden Aussagen ist falsch?',
+        verbose_name='Which of the following statements is false?',
         widget=widgets.RadioSelect,
     )
 
@@ -298,6 +298,10 @@ def creating_session(subsession: Subsession):
     subsession.group_randomly(fixed_id_in_group=True)
 
     if subsession.round_number == 1:
+        session = subsession.session
+        session.vars['paying_rounds'] = sorted(
+            random.sample(range(1, C.NUM_ROUNDS + 1), C.NUM_PAYING_ROUNDS)
+        )
         for player in subsession.get_players():
             participant = player.participant
             # bonus, incentive, flat_wage
@@ -384,7 +388,7 @@ class Questionnaire(Page):
         treatment = player.participant.vars['treatment']
 
         if values[f"{treatment}_q_1"] + values[f"{treatment}_q_2"] + values[f"{treatment}_q_3"] + values[f"{treatment}_q_4"] != 4:
-            return 'Eine oder mehrere Antworten sind nicht korrekt.'
+            return 'One or more answers are not correct.'
 
 
 class Offer(Page):
@@ -415,13 +419,13 @@ class Offer(Page):
         treatment = player.participant.vars['treatment']
         if treatment == 'incentive':
             if values["agent_bonus_fix"] > values["principal_return_target"]:
-                return 'Die Summe Ihrer angekündigten Bonuszahlungen übersteigt den erwarteten Gewinn.'
+                return 'The sum of your announced bonus payments exceeds the profit target.'
         if treatment == 'bonus':
             if values["agent_bonus_var_exp"] > values["principal_return_target"]:
-                return 'Die Summe Ihrer angekündigten Bonuszahlungen übersteigt den erwarteten Gewinn.'
+                return 'The sum of your announced bonus payments exceeds the profit target.'
         if treatment == "flat_wage":
             if values["agent_fixed_pay"] > values["principal_return_target"]:
-                return 'Die Pauschalzahlung an Spieler B übersteigt den erwarteten Gewinn.'
+                return 'The lump-sum payment to Player B exceeds the profit target.'
 
     timeout_seconds = 60
 
@@ -449,9 +453,9 @@ class OfferWaitPage(WaitPage):
     @staticmethod
     def vars_for_template(player: Player):
         if role(player) == 'agent':
-            body_text = "Sie sind Spieler B. Spieler A wird Ihnen in Kürze ein Angebot machen."
+            body_text = "You are Player B. Player A will make you an offer shortly."
         else:
-            body_text = "Spieler B wird Ihnen in Kürze antworten."
+            body_text = "Player B will respond shortly."
         return {'body_text': body_text}
 
 
@@ -492,7 +496,7 @@ class AgentEffort(Page):
     @staticmethod
     def error_message(player: Player, values):
         if 10 * values["agent_work_effort"] < (-1) * values["agent_transfer"]:
-            return 'Ihr Transfer an Spieler C übersteigt den Gewinn, den Sie mit dem gewählten Aufwand erzielen.'
+            return 'Your transfer to Player C exceeds the profit you generate with the chosen effort.'
 
     @staticmethod
     def vars_for_template(player: Player):
@@ -514,7 +518,7 @@ class PrincipalEffort(Page):
     @staticmethod
     def error_message(player: Player, values):
         if 10 * values["principal_work_effort"] < values["principal_transfer"]:
-            return 'Ihr Transfer an Spieler C würden den Gewinn übersteigen, den Sie mit dem gewählten Aufwand erzielen würden.'
+            return 'Your transfer to Player C would exceed the profit you would generate with the chosen effort.'
 
     timeout_seconds = 60
     timeout_submission = {
@@ -538,8 +542,8 @@ class Results(Page):
 
     @staticmethod
     def vars_for_template(player: Player):
-        is_paid = bool(player.round_number in C.PAYING_ROUNDS)
-        player.payoff = is_paid * player.result / C.CONVERSION_RATE
+        is_paid = player.round_number in player.session.vars['paying_rounds']
+        player.payoff = player.result if is_paid else cu(0)  # in talers; converted via real_world_currency_per_point
         player.own_spillover = is_paid * (40 - player.group.agent_transfer)
         return {
             'received': player.result - C.BASE_PAY,
@@ -562,7 +566,8 @@ class FinalResults(Page):
 
         return {
              'total_spillover': player.participant.vars['total_spillover'],
-             'payoff': float(sum(p.payoff for p in player.in_all_rounds()))
+             'payoff': player.participant.payoff_in_real_world_currency(),
+             'paying_rounds': ', '.join(str(r) for r in player.session.vars['paying_rounds']),
         }
 
 
@@ -583,7 +588,7 @@ class ResultsPrincipal(Page):
     @staticmethod
     def vars_for_template(player: Player):
         return {
-            'received': player.payoff - C.BASE_PAY,
+            'received': player.result - C.BASE_PAY,
             'instruction_template': f"principal_agent/instructions/{player.participant.vars['treatment']}.html"
         }
 
@@ -598,9 +603,9 @@ class BonusWaitPage(WaitPage):
     @staticmethod
     def vars_for_template(player: Player):
         if role(player) == 'agent':
-            body_text = "Spieler A entscheidet derzeit über die Höhe Ihrer Bonuszahlung."
+            body_text = "Player A is currently deciding on the amount of your bonus."
         else:
-            body_text = "Spieler B wird Ihnen in Kürze antworten."
+            body_text = "Player B will respond shortly."
         return {'body_text': body_text}
 
 page_sequence = [
